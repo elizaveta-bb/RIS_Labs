@@ -1,0 +1,421 @@
+/* redesigned_style.css - элегантный дизайн с пастельной цветовой схемой */
+
+:root {
+    /* Нежная пастельная цветовая схема */
+    --pastel-mint: #B8E0D2;       /* Мятный */
+    --pastel-lavender: #D8C3E0;   /* Лавандовый */
+    --pastel-peach: #FFD6CC;      /* Персиковый */
+    --pastel-sky: #C6E2E9;        /* Небесно-голубой */
+    --pastel-cream: #F5F1E8;      /* Кремовый */
+    --pastel-pink: #F4CFDF;       /* Розовый */
+    --pastel-lilac: #E6D7F5;      /* Сиреневый */
+    --pastel-sand: #F0E6D6;       /* Песочный */
+
+    --text-soft: #6D6875;         /* Мягкий темно-серый */
+    --text-medium: #8A817C;       /* Средний серый */
+    --text-light: #B8B2A6;        /* Светлый серый */
+    --white: #FFFFFF;
+    --shadow-soft: rgba(109, 104, 117, 0.08); /* Очень мягкая тень */
+    --error-soft: #E8B4B4;        /* Мягкий пастельный красный */
+
+    --radius-large: 24px;         /* Большие скругления */
+    --radius-medium: 16px;
+    --radius-small: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, var(--pastel-cream) 0%, var(--pastel-sky) 50%, var(--pastel-lavender) 100%);
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    line-height: 1.6;
+    color: var(--text-soft);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: var(--radius-large);
+    box-shadow:
+        0 8px 32px var(--shadow-soft),
+        0 0 0 1px rgba(255, 255, 255, 0.8);
+    padding: 40px;
+    min-height: 80vh;
+    backdrop-filter: blur(10px);
+}
+
+h2 {
+    font-family: 'Inter', system-ui;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--text-soft);
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+    padding-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--pastel-mint), var(--pastel-lavender));
+    border-radius: 2px;
+}
+
+/* Элегантные кнопки меню */
+.menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 25px 30px;
+    margin: 12px;
+    background: var(--white);
+    color: var(--text-soft);
+    text-decoration: none;
+    border: none;
+    border-radius: var(--radius-medium);
+    cursor: pointer;
+    font-size: 1.15rem;
+    font-weight: 600;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow:
+        0 4px 16px var(--shadow-soft),
+        inset 0 0 0 2px transparent;
+    width: 320px;
+    height: 100px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Градиентные бордеры для разных кнопок */
+.menu-button:nth-child(1) { border: 2px solid var(--pastel-mint); }
+.menu-button:nth-child(2) { border: 2px solid var(--pastel-lavender); }
+.menu-button:nth-child(3) { border: 2px solid var(--pastel-peach); }
+.menu-button:nth-child(4) { border: 2px solid var(--pastel-sky); }
+.menu-button:nth-child(5) { border: 2px solid var(--pastel-pink); }
+
+.menu-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(255, 255, 255, 0.6),
+        transparent);
+    transition: left 0.8s ease-out;
+}
+
+.menu-button:hover::before {
+    left: 100%;
+}
+
+.menu-button:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 12px 30px rgba(109, 104, 117, 0.15),
+        inset 0 0 0 2px currentColor;
+    text-decoration: none;
+    color: var(--text-soft);
+    background: var(--white);
+}
+
+/* Кнопка выхода */
+.exit-button {
+    border: 2px solid var(--pastel-peach) !important;
+    background: linear-gradient(135deg, var(--white), var(--pastel-peach));
+}
+
+.exit-button:hover {
+    background: linear-gradient(135deg, var(--pastel-peach), var(--white));
+    box-shadow:
+        0 12px 30px rgba(255, 214, 204, 0.3),
+        inset 0 0 0 2px var(--pastel-peach);
+}
+
+/* Навигационная панель */
+.navigation {
+    text-align: center;
+    margin: 40px 0;
+    padding: 35px;
+    background: linear-gradient(135deg, var(--pastel-cream), var(--white));
+    border-radius: var(--radius-large);
+    box-shadow:
+        inset 0 2px 8px rgba(0, 0, 0, 0.03),
+        0 2px 8px var(--shadow-soft);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* Элегантные таблицы */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 35px 0;
+    box-shadow: 0 4px 20px var(--shadow-soft);
+    border-radius: var(--radius-medium);
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+th {
+    background: linear-gradient(135deg, var(--pastel-mint), var(--pastel-sky));
+    color: var(--text-soft);
+    padding: 20px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: none;
+    font-weight: 600;
+}
+
+td {
+    padding: 18px;
+    text-align: center;
+    border-bottom: 1px solid rgba(184, 178, 166, 0.2);
+    font-size: 1rem;
+    color: var(--text-soft);
+    transition: all 0.3s ease;
+    border: none;
+    background: var(--white);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background: linear-gradient(135deg, var(--pastel-cream), var(--white));
+    transform: scale(1.02);
+}
+
+tr:nth-child(even) {
+    background: rgba(245, 241, 232, 0.3);
+}
+
+tr:nth-child(even):hover td {
+    background: linear-gradient(135deg, var(--pastel-cream), var(--white));
+}
+
+/* Мягкое сообщение об ошибке */
+.error-message {
+    background: linear-gradient(135deg, var(--error-soft), var(--pastel-peach));
+    border-radius: var(--radius-medium);
+    padding: 25px 30px;
+    margin: 25px 0;
+    text-align: center;
+    font-size: 1.15rem;
+    color: var(--text-soft);
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(232, 180, 180, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.error-message::before {
+    content: '💫';
+    font-size: 1.8rem;
+    display: block;
+    margin-bottom: 12px;
+}
+
+/* Элегантные формы */
+.form-container {
+    background: var(--white);
+    padding: 45px;
+    border-radius: var(--radius-large);
+    margin: 30px auto;
+    max-width: 500px;
+    box-shadow:
+        0 8px 32px var(--shadow-soft),
+        0 0 0 1px rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    position: relative;
+    overflow: hidden;
+}
+
+.form-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--pastel-mint), var(--pastel-lavender), var(--pastel-peach));
+}
+
+.form-input {
+    width: 100%;
+    padding: 16px 20px;
+    margin: 18px 0;
+    border: 2px solid var(--pastel-cream);
+    border-radius: var(--radius-small);
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    background: var(--white);
+    font-family: 'Inter', sans-serif;
+    color: var(--text-soft);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--pastel-mint);
+    box-shadow:
+        0 0 0 4px rgba(184, 224, 210, 0.2),
+        inset 0 0 0 1px var(--pastel-mint);
+}
+
+.form-label {
+    font-size: 1rem;
+    color: var(--text-soft);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+/* Стильные статистические блоки */
+.stats {
+    background: linear-gradient(135deg, var(--pastel-lavender), var(--pastel-sky));
+    color: var(--text-soft);
+    padding: 20px 28px;
+    border-radius: var(--radius-medium);
+    font-size: 1.2rem;
+    font-weight: 700;
+    display: inline-block;
+    margin: 18px 0;
+    box-shadow: 0 6px 20px rgba(216, 195, 224, 0.2);
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* Элегантные бейджи и карточки */
+.brown-badge, .blue-badge {
+    background: linear-gradient(135deg, var(--pastel-mint), var(--pastel-sky));
+    color: var(--text-soft);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.brown-card, .blue-card {
+    background: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius-medium);
+    padding: 28px;
+    margin: 18px 0;
+    box-shadow: 0 4px 16px var(--shadow-soft);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.brown-card::before, .blue-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--pastel-mint), var(--pastel-lavender));
+}
+
+.brown-card:hover, .blue-card:hover {
+    box-shadow: 0 8px 25px var(--shadow-soft);
+    transform: translateY(-2px);
+}
+
+/* Плавные анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.container > div {
+    animation: fadeIn 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+        background: linear-gradient(135deg, var(--pastel-cream), var(--pastel-sky));
+    }
+
+    .container {
+        padding: 25px 20px;
+        margin: 10px 0;
+        border-radius: var(--radius-medium);
+    }
+
+    h2 {
+        font-size: 2.2rem;
+        margin-bottom: 30px;
+    }
+
+    .menu-button {
+        width: 100%;
+        height: 85px;
+        margin: 8px 0;
+        font-size: 1.1rem;
+        padding: 20px;
+    }
+
+    table {
+        font-size: 0.9rem;
+        box-shadow: 0 2px 12px var(--shadow-soft);
+    }
+
+    th, td {
+        padding: 14px 8px;
+    }
+
+    .form-container {
+        padding: 30px 25px;
+        margin: 20px auto;
+    }
+
+    .navigation {
+        padding: 25px 20px;
+        margin: 25px 0;
+    }
+}
+
+/* Дополнительные эффекты для глубины */
+.menu-button i {
+    transition: transform 0.3s ease;
+}
+
+.menu-button:hover i {
+    transform: scale(1.2);
+}

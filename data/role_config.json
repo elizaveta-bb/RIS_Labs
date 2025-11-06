@@ -1,0 +1,4 @@
+{
+  "admin": ["auth_bp", "menu_bp", "product_bp"],
+  "buyer": ["auth_bp", "menu_bp", "product_bp"]
+  }

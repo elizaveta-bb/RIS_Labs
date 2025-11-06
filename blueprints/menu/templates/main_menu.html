@@ -1,0 +1,33 @@
+<!-- menu.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div style="text-align: center; padding: 50px 20px;">
+    <h2>Супермаркет</h2>
+    <p style="font-size: 1.3rem; color: var(--primary-medium); margin-bottom: 40px; font-weight: 500;">
+        База товаров
+    </p>
+    {% if session.user %}
+        <div style="background: #F5F3F1; padding: 15px; border-radius: 10px; margin-bottom: 20px; display: inline-block;">
+            <span class="login-span">{{ session.user.login }}</span>
+            <span class="role-span">{{ session.user.role }}</span>
+        </div>
+    {% endif %}
+    <div class="navigation">
+        <p style="font-size: 1.1rem; color: var(--text-light); margin-bottom: 35px; font-weight: 500;">
+            Выберите действие:
+        </p>
+
+        <a href="{{ url_for('product_bp.product_handler') }}" class="menu-button">
+             Поиск товаров по категории
+        </a>
+
+        <br>
+
+        <a href="{{ url_for('auth_bp.logout_handler') }}" class="menu-button exit-button">
+                Выход из системы
+        </a>
+    </div>
+</div>
+
+{% endblock %}
